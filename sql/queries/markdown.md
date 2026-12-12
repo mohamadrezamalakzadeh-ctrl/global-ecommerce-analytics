@@ -20,7 +20,7 @@ Ordered by `total_revenue DESC, total_profit DESC` (`10` countries):
 Ordered chronologically by `month`:
 
 - **Time Period Covered:** `2022-01` to `2024-12` (`36` months)
-- **Total Revenue (36 Months):** `$46,508,812.94`
+- **Total Revenue (36 Months):** `$46,508,228`
 - **Average / Median Monthly Revenue:** `$1,291,911.47` / `$1,240,157.35`
 - **Peak Revenue Month:** `2023-12` (`$2,115,455.20`) — December consistently leads every year (`2022-12`: `$2,000,166.60`, `2024-12`: `$1,944,573.20`)
 - **Lowest Revenue Month:** `2022-02` (`$763,084.20`) — February consistently records the lowest revenue each year (`2023-02`: `$811,560.30`, `2024-02`: `$872,654.50`)
