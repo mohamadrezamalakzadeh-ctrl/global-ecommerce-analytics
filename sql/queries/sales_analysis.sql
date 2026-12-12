@@ -12,8 +12,8 @@ WHERE t.status = 'completed';
 -- Metrics by country
 SELECT
     t.country,
-    SUM(t.revenue_usd) AS total_revenue,
-    SUM(t.profit_usd)  AS total_profit,
+    SUM(t.revenue_usd::numeric) AS total_revenue,
+    SUM(t.profit_usd::numeric)  AS total_profit,
     sum(t.revenue_usd )::numeric/ (select sum(t2.revenue_usd) from transactions t2 where t2.status ='completed') as percent_revenue,
     sum(t.profit_usd )::numeric / (select sum(t3.profit_usd ) from transactions t3 where t3.status ='completed'  ) as percent_profit
 FROM transactions t
@@ -24,7 +24,7 @@ ORDER BY total_revenue DESC, total_profit DESC;
 -- Metrics by month
 SELECT
     DATE_TRUNC('month', t."date"::timestamp)::date AS month,
-    SUM(t.revenue_usd) AS total_revenue
+    SUM(t.revenue_usd::numeric) AS total_revenue
 FROM transactions t
 WHERE t.status = 'completed'
 GROUP BY 1
