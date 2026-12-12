@@ -5,17 +5,17 @@
 ## Macro Metrics
 
 ### 1. Total Revenue and Profit (Completed Transactions Only)
-- **Total Revenue (`total_revenue`):** `$[total_revenue]`
-- **Total Profit (`total_profit`):** `$[total_profit]`
+- **Total Revenue (`total_revenue`):** `$46,508,228`
+- **Total Profit (`total_profit`):** `$15,746,565`
+
 
 ### 2. Metrics by Country (Completed Transactions Only)
-Ordered by `total_revenue DESC, total_profit DESC`:
+Ordered by `total_revenue DESC, total_profit DESC` (`10` countries):
 
-| Country | Total Revenue (USD) | Total Profit (USD) |
-| :--- | :---: | :---: |
-| `[Country 1]` | `$[revenue]` | `$[profit]` |
-| `[Country 2]` | `$[revenue]` | `$[profit]` |
-| `[Country 3]` | `$[revenue]` | `$[profit]` |
+- **Highest Revenue & Profit:** `USA` leads with `$14,280,040` revenue (`30.70%` share) and `$4,807,666` profit (`30.53%` share), roughly **2x** the revenue of second-place `UK` (`$7,104,892.5`, `15.28%` share).
+- **Lowest Revenue & Profit:** `Sweden` has the lowest revenue (`$965,324.3`, `2.08%` share) and profit (`$335,079.34`), with `USA` generating roughly **14.8x** as much revenue.
+- **Market Concentration:** The top 3 countries (`USA`, `UK`, `Germany`) account for `56.63%` of total revenue, while the top 5 (`USA`, `UK`, `Germany`, `France`, `Spain`) account for `74.86%`.
+- **Profit Margin Consistency:** Profit margins across all 10 countries stay tightly clustered between `33.59%` (`Italy`) and `34.71%` (`Sweden`), showing that revenue scale—rather than margin differences—drives profit gaps across markets.
 
 ### 3. Metrics by Month (Completed Transactions Only)
 Ordered chronologically by `month`:
