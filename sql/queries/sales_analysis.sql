@@ -33,7 +33,9 @@ ORDER BY month;
 -- Metrics by category
 SELECT
     t.category,
-    SUM(t.revenue_usd) AS total_revenue
+    SUM(t.revenue_usd) AS total_revenue,
+    round(100.0*sum(t.revenue_usd )::numeric / nullif (sum(sum(t.revenue_usd)) over (),0 )::numeric,2) as percent_revenue,
+    round(100.0*sum(t.profit_usd  )::numeric / nullif (sum(sum(t.profit_usd )) over (),0 )::numeric,2) as percent_profit
 FROM transactions t
 WHERE t.status = 'completed'
 GROUP BY t.category
