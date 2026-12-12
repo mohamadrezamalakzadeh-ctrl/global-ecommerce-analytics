@@ -26,15 +26,14 @@ The main objective is to identify opportunities to increase revenue, improve pro
 
 The project integrates multiple datasets:
 
-- Transactions
-- Customers
-- Products
-- Inventory
-- Marketing
-- Supplier Costs
-- Price History
-- Returns
-
+**Transactions** (`transactions.csv`): Order-level sales, quantities, discounts, revenue, cost, profit, shipping cost, channel, payment method, status, country, and category.
+- **Customers** (`customers.csv`): Customer demographics, country, currency, registration date, premium status, and email verification.
+- **Products** (`products.csv`): Product catalog details, category, brand, unit price, unit cost, weight, active status, and launch date.
+- **Price History** (`price_history.csv`): Monthly listed/base prices, competitor prices, price index, promotions, price elasticity, units sold, revenue, and margin.
+- **Inventory** (`inventory.csv`): Stock levels, reorder points, warehouse locations, last restock dates, and supplier lead times.
+- **Marketing** (`marketing_spend.csv`): Monthly channel spend, impressions, clicks, CTR, orders, acquired customers, revenue, ROAS, and CAC.
+- **Supplier Costs** (`supplier_costs.csv`): Supplier rankings, unit/ordering/holding costs, lead times, minimum order quantities, and reliability scores.
+- **Returns** (`_returns.csv`): Return records, return reasons, refund amounts, and restocked status.
 ---
 
 ## Tools & Technologies
