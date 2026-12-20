@@ -3,26 +3,32 @@
 -- =====================================================
 
 -- Total revenue and profit (completed transactions only)
-SELECT
-    SUM(t.revenue_usd) AS total_revenue,
-    SUM(t.profit_usd)  AS total_profit
-FROM transactions t
-WHERE t.status = 'completed';
+SELECT COUNT(*) AS completed_tx
+, SUM(t.revenue_usd)::numeric AS total_revenue,
+    SUM(t.profit_usd)::numeric AS gross_profit_ex_shipping,
+    SUM(t.shipping_cost_usd)::numeric AS total_shipping,
+    SUM(t.profit_usd - t.shipping_cost_usd)::numeric AS net_profit_after_shipping
+FROM transactions t WHERE t.status = 'completed';
 --#############################
 -- Metrics by country
 --###############################
-SELECT
-    t.country,
-    SUM(t.revenue_usd::numeric) AS total_revenue,
-    SUM(t.profit_usd::numeric)  AS total_profit,
-    round(total_revenue * 100.0 / nullif(sum(total_revenue) over (), 0), 2) as percent_revenue,
-    round(total_profit * 100.0 / nullif(sum(total_profit) over (), 0), 2) as percent_profit
-FROM transactions t
-WHERE t.status = 'completed'
-GROUP BY t.country
-ORDER BY total_revenue DESC, total_profit DESC;
+select sum(t.revenue_usd::numeric) as total_revenue, 
+sum(t.profit_usd::numeric) - sum(t.shipping_cost_usd ::numeric) as total_profit
+from transactions t where t.status = 'completed';
 
+with country_agg as (
+  select t.country, 
+  sum(t.revenue_usd::numeric) as total_revenue,
+  sum(t.profit_usd::numeric) - sum(t.shipping_cost_usd ::numeric) as total_profit
+  from transactions t where t.status = 'completed' group by 1
+)
+select country, total_revenue, total_profit,
+  round(total_revenue * 100.0 / nullif(sum(total_revenue) over (), 0), 2) as percent_revenue,
+  round(total_profit * 100.0 / nullif(sum(total_profit) over (), 0), 2) as percent_profit 
+from country_agg order by total_revenue desc, total_profit desc;
+--###################
 -- Metrics by month
+--###################
 SELECT
     DATE_TRUNC('month', t."date"::timestamp)::date AS month,
     SUM(t.revenue_usd::numeric) AS total_revenue
@@ -30,19 +36,21 @@ FROM transactions t
 WHERE t.status = 'completed'
 GROUP BY 1
 ORDER BY month;
-
+--######################
 -- Metrics by category
-SELECT
-    t.category,
-    SUM(t.revenue_usd) AS total_revenue,
-    round(100.0*sum(t.revenue_usd )::numeric / nullif (sum(sum(t.revenue_usd)) over (),0 )::numeric,2) as percent_revenue,
-    round(100.0*sum(t.profit_usd  )::numeric / nullif (sum(sum(t.profit_usd )) over (),0 )::numeric,2) as percent_profit
-FROM transactions t
-WHERE t.status = 'completed'
-GROUP BY t.category
-ORDER BY total_revenue DESC;
-
+--######################
+with cat_agg as (
+  select t.category, sum(t.revenue_usd::numeric) as total_revenue,
+    sum((t.profit_usd - t.shipping_cost_usd)::numeric) as net_profit
+  from transactions t where t.status = 'completed' group by 1
+)
+select category, total_revenue,
+  round(total_revenue * 100.0 / nullif(sum(total_revenue) over (), 0), 2) as percent_revenue,
+  round(net_profit * 100.0 / nullif(sum(net_profit) over (), 0), 2) as percent_profit
+from cat_agg order by total_revenue desc;
+--############################################
 -- Status shares in percent (single pass, no subqueries)
+--###################################################
 SELECT
     ROUND(100.0 * COUNT(CASE WHEN t.status = 'completed' THEN 1 END) / COUNT(*), 2) AS completed_pct,
     ROUND(100.0 * COUNT(CASE WHEN t.status = 'cancelled' THEN 1 END) / COUNT(*), 2) AS cancelled_pct,
@@ -50,9 +58,9 @@ SELECT
 FROM transactions t;
 
 
--- =====================================================
+--###################################################
 -- Data Quality Checks
--- =====================================================
+-- #################################################
 
 -- NULL values and date range in transactions
 SELECT
