@@ -1,90 +1,23 @@
-# SQL Analysis & Data Quality Findings
+## SQL Phase Report — Key Findings
 
----
+### Macro Revenue & Profitability
+Across `87,825` completed transactions (`2022-01-01` to `2024-12-31`), revenue reached **$46.51M** (`$46,508,818.70`). Deducting **$1.79M** in shipping adjusts profit from **$15.75M** (`33.86%` margin) to **$13.95M** net profit (**`30.00%`** margin).
 
-## Macro Metrics
+### Revenue & Net Profit by Country
+The **USA** leads with **30.70%** of revenue (`$14.28M`) and **31.91%** of net profit (`$4.45M`, `31.18%` margin), followed by the **UK** (`15.28%`) and **Germany** (`10.65%`); the top three generate **56.63%** of revenue and **57.29%** of net profit. **Canada** has the highest net margin (`31.39%`) and **Australia** the lowest (`27.89%`).
 
-### 1. Total Revenue and Profit (Completed Transactions Only)
-- **Total Revenue (`total_revenue`):** `$46,508,228`
-- **Total Profit (`total_profit`):** `$15,746,565`
+### Monthly Revenue Trend
+Across **36 months**, monthly revenue averaged **$1.29M** (`$1,291,911.63`) with flat annual totals (**$15.47M** in 2022, **$15.49M** in 2023, **$15.54M** in 2024). Seasonality peaks every **December** (high of **$2.12M** in Dec 2023) and troughs every **February** (low of **$0.76M** in Feb 2022).
 
-### 2. Metrics by Country (Completed Transactions Only)
-Ordered by `total_revenue DESC, total_profit DESC` (`10` countries):
+### Revenue & Net Profit by Category
+**Electronics** leads revenue (**46.14%**, `$21.46M`) but contributes **29.54%** of net profit (`$4.12M`). **Clothing** (`16.72%` revenue, `25.65%` net profit, `$3.58M`) and **Beauty & Health** (`5.05%` revenue, `8.59%` net profit, `$1.20M`) are highly margin-accretive, while **Books** (`1.33%` revenue) drops to **0.13%** of net profit (`$18.8K`).
 
-- **Highest Revenue & Profit:** `USA` leads with `$14,280,040` revenue (`30.70%` share) and `$4,807,666` profit (`30.53%` share), roughly **2x** the revenue of second-place `UK` (`$7,104,892.5`, `15.28%` share).
-- **Lowest Revenue & Profit:** `Sweden` has the lowest revenue (`$965,324.3`, `2.08%` share) and profit (`$335,079.34`), with `USA` generating roughly **14.8x** as much revenue.
-- **Market Concentration:** The top 3 countries (`USA`, `UK`, `Germany`) account for `56.63%` of total revenue, while the top 5 (`USA`, `UK`, `Germany`, `France`, `Spain`) account for `74.86%`.
-- **Profit Margin Consistency:** Profit margins across all 10 countries stay tightly clustered between `33.59%` (`Italy`) and `34.71%` (`Sweden`), showing that revenue scale—rather than margin differences—drives profit gaps across markets.
+### Order Status Distribution
+Out of `100,000` transactions, **87.83%** are `completed` (`87,825`), **7.13%** `refunded` (`7,126`), and **5.05%** `cancelled` (`5,049`), representing **$6.36M** in non-completed revenue (`$3.71M` refunded, `$2.65M` cancelled; rounded shares sum to `100.01%`).
 
-### 3. Metrics by Month (Completed Transactions Only)
-Ordered chronologically by `month`:
-
-- **Time Period Covered:** `2022-01` to `2024-12` (`36` months)
-- **Total Revenue (36 Months):** `$46,508,228`
-- **Average / Median Monthly Revenue:** `$1,291,911.47` / `$1,240,157.35`
-- **Peak Revenue Month:** `2023-12` (`$2,115,455.20`) — December consistently leads every year (`2022-12`: `$2,000,166.60`, `2024-12`: `$1,944,573.20`)
-- **Lowest Revenue Month:** `2022-02` (`$763,084.20`) — February consistently records the lowest revenue each year (`2023-02`: `$811,560.30`, `2024-02`: `$872,654.50`)
-- **Annual Totals:** `2022`: `$15,472,200.90` | `2023`: `$15,494,101.90` | `2024`: `$15,542,510.14`
-- **Key Takeaway:** Strong year-end seasonality (Nov–Dec) and post-holiday dips (Jan–Feb) repeat each year, while overall annual revenue remains flat around ~$15.5M.
-
-### 4. Metrics by Category (Completed Transactions Only)
-Ordered by `total_revenue DESC` (`7` categories):
-
-- **Highest Revenue & Profit Share:** `Electronics` leads in revenue with `$21,461,062` (`46.14%` of total revenue) and ranks first in profit share at `28.11%`, though its profit share is noticeably lower than its revenue share—pointing to tighter margins or higher unit costs.
-- **Strong Margin Contributors:** `Clothing` (`$7,775,633.5` revenue, `16.72%` share) contributes `25.86%` of total profit, followed by `Sports & Outdoors` (`$6,773,456` revenue, `14.56%` share, `17.94%` profit share) and `Home & Kitchen` (`$6,286,209` revenue, `13.52%` share, `14.55%` profit share).
-- **Smaller Categories:** `Beauty & Health` (`$2,347,889.8`, `5.05%` revenue, `8.59%` profit) punches above its weight in profit share, while `Toys & Games` (`$1,245,845.9`, `2.68%` revenue, `3.73%` profit) and `Books` (`$618,772.6`, `1.33%` revenue, `1.23%` profit) make up the smallest portions.
-- **Category Concentration:** The top 3 categories (`Electronics`, `Clothing`, `Sports & Outdoors`) account for `77.42%` of total revenue and `71.91%` of total profit.
-
-### 5. Status Shares in Percent
-- **Completed (`completed_pct`):** `87.83%`
-- **Cancelled (`cancelled_pct`):** `5.05%`
-- **Refunded (`refund_pct`):** `7.13%`
-- **Key Takeaway:** Nearly `88%` of transactions are completed successfully, while `12.18%` are lost to cancellations (`5.05%`) and refunds (`7.13%`), making return-rate reduction an important focus area.
-
----
-
-## Data Quality Checks
-
-### 6. NULL Values and Date Range in Transactions
-- **Min Date (`min_date`):** `2022-01-01`
-- **Max Date (`max_date`):** `2024-12-31`
-- **All Transactions (`all_transactions`):** `100,000`
-- **Null Customer (`null_customer`):** `0`
-- **Null Transaction (`null_transaction`):** `0`
-- **Null Product (`null_product`):** `0`
-- **Null Revenue (`null_revenue`):** `0`
-- **Null Date (`null_date`):** `0`
-- **Null Shipping Cost (`null_shipping_cost`):** `0`
-- **Key Takeaway:** The full dataset contains `100,000` transactions spanning an exact 3-year window (`2022-01-01` to `2024-12-31`) with zero `NULL` values across all checked core and financial fields.
-
-### 7. Customers Who Have Not Purchased Anything
-- **Customers Without Purchase (`customers_without_purchase`):** `23`
-
-### 8. Products That Never Appeared in Any Transaction
-- **Unsold Products (`unsold_products`):** `0`
-
-### 9. Products with No COMPLETED Sale
-- **Products Without Completed Sale (`products_without_completed_sale`):** `0`
-
-### 10. Returns Coverage (`DISTINCT` Transaction Check)
-- **All Transactions (`all_transactions`):** `100,000`
-- **Returned (`returned`):** `7,126`
-- **Not Returned (`not_returned`):** `92,874`
-- **Key Takeaway:** `7,126` transactions (`7.13%` of all `100,000` transactions) have a recorded return, matching the `7.13%` `refunded` share observed in the transaction status breakdown.
-
-### 11. Orphan Returns
-- **Orphan Returns (`orphan_returns`):** `0`
-
-### 12. Negative Values in Numeric Columns
-- **Negative Cost (`negative_cost`):** `0`
-- **Negative Discount (`negative_discount`):** `0`
-- **Negative Profit (`negative_profit`):** `36`
-- **Negative Quantity (`negative_quantity`):** `0`
-- **Negative Revenue (`negative_revenue`):** `0`
-- **Negative Shipping Cost (`negative_shipping_cost`):** `0`
-- **Negative Unit Price (`negative_unit_price`):** `0`
-
-### 13. Duplicate Check: Distinct IDs vs. Total Rows
-- **Transactions:** `[distinct_transactions]` distinct vs. `100,000` total rows
-- **Customers:** `[distinct_customers]` distinct vs. `8,000` total rows
-- **Products:** `[distinct_products]` distinct vs. `500` total rows
+### Data Quality & Integrity Checks
+* **Coverage & NULLs:** All `100,000` rows (`2022-01-01` to `2024-12-31`) have zero `NULL`s in core fields.
+* **Unconverted Customers:** **23** of `8,000` customers (**0.29%**) have no transactions (`7,977` active, no orphan IDs).
+* **Negative Values:** Zero negatives in `cost_usd`, `discount_pct`, `quantity`, `revenue_usd`, `shipping_cost_usd`, and `unit_price_usd`; `profit_usd` has **36** negative rows (**31** completed), rising to **6,400** net-negative completed orders after shipping.
+* **Uniqueness:** No duplicate IDs in `transactions` (`100,000`) or `customers` (`8,000`); `products` pending source table.
+* **Catalog & Returns Reconciliation:** Queries are prepared for unsold SKUs, SKUs without completed sales (`ON` filter guard), `COUNT(DISTINCT)` return coverage, and orphan returns; exact counts for `products` and `returns` are pending their source tables (`transactions.csv` includes `500` distinct `product_id`s in completed orders and `7,126` refunded rows).
