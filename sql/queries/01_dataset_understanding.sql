@@ -8,14 +8,15 @@ SELECT
     SUM(t.profit_usd)  AS total_profit
 FROM transactions t
 WHERE t.status = 'completed';
-
+--#############################
 -- Metrics by country
+--###############################
 SELECT
     t.country,
     SUM(t.revenue_usd::numeric) AS total_revenue,
     SUM(t.profit_usd::numeric)  AS total_profit,
-    sum(t.revenue_usd )::numeric/ (select sum(t2.revenue_usd) from transactions t2 where t2.status ='completed') as percent_revenue,
-    sum(t.profit_usd )::numeric / (select sum(t3.profit_usd ) from transactions t3 where t3.status ='completed'  ) as percent_profit
+    round(total_revenue * 100.0 / nullif(sum(total_revenue) over (), 0), 2) as percent_revenue,
+    round(total_profit * 100.0 / nullif(sum(total_profit) over (), 0), 2) as percent_profit
 FROM transactions t
 WHERE t.status = 'completed'
 GROUP BY t.country
